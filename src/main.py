@@ -91,17 +91,14 @@ class Game:
                     pygame.quit()
                     sys.exit()
 
-            self.player.update()
-            self.player.draw(self.screen)
+            self.scroll_x()
+            self.tiles.update(self.world_shift)
+            self.player.update
 
             #Renderizado
             self.screen.fill((30, 30, 30))
-
-            #Scroll
-            self.scroll_x()
-            self.tiles.update(self.world_shift)
-
             self.tiles.draw(self.screen)
+            self.player.draw(self.screen)
 
             pygame.display.flip()
             self.clock.tick(FPS)
